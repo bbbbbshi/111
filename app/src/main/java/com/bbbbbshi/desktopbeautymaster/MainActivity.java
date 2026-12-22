@@ -69,6 +69,18 @@ public class MainActivity extends Activity {
         actions.addView(settings, sp);
         LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(-1, -2); ap.topMargin = dp(18); root.addView(actions, ap);
 
+        Button home = button("选择默认桌面");
+        home.setOnClickListener(v -> {
+            try { startActivity(new Intent(android.provider.Settings.ACTION_HOME_SETTINGS)); }
+            catch (Exception e) { Toast.makeText(this, "请在系统设置中搜索默认桌面", Toast.LENGTH_LONG).show(); }
+        });
+        root.addView(home, new LinearLayout.LayoutParams(-1, dp(48)));
+        Button system = button("打开系统设置");
+        system.setOnClickListener(v -> {
+            try { startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS)); }
+            catch (Exception e) { Toast.makeText(this, "无法打开设置", Toast.LENGTH_SHORT).show(); }
+        });
+        root.addView(system, new LinearLayout.LayoutParams(-1, dp(48)));
         TextView heading = text("我的应用", 18, foreground, true); heading.setPadding(0, dp(22), 0, dp(10)); root.addView(heading);
         ScrollView scroll = new ScrollView(this); appGrid = new LinearLayout(this); appGrid.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(appGrid); root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
